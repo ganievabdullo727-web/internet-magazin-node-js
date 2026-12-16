@@ -26,4 +26,6 @@ app.use('/api/inventory', inventory);
 app.use('/api/dashboard', dashboard);
 app.use(notFound);
 app.use(errorHandler);
-app.listen(port, '127.0.0.1', () => console.log(`ATELIER API: http://localhost:${port}/api/health`));
+app.listen(port, "0.0.0.0", () => {
+    console.log(`Server started on port ${port}`);
+});
