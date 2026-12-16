@@ -1,0 +1,13 @@
+'use client';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
+import Brand from '@/components/Brand';
+import { service, messageOf } from '@/lib/api';
+import { ErrorNote } from '@/components/ui';
+export default function Login() {
+ const [email,setEmail]=useState('admin@atelier.local'),[password,setPassword]=useState('admin123'),[show,setShow]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');const router=useRouter();
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError('');try{const result=await service.login(email,password);localStorage.setItem('atelier-token',result.token);router.replace('/dashboard');}catch(err){setError(messageOf(err));}finally{setBusy(false);}}
+ return <div className="login-page"><section className="login-art"><Brand/><div className="login-art-copy"><span>THE BUSINESS OF STYLE / 01</span><h1>Fashion.<br/>In order<span>.</span></h1><p>Каталог, склад и каждое решение — в одном красивом рабочем пространстве.</p></div><div className="login-orbit orbit-one"/><div className="login-orbit orbit-two"/><div className="login-art-footer"><span>ATELIER STUDIO</span><span>ADMIN COLLECTION 01</span></div></section><section className="login-form-wrap"><motion.div className="login-form-card" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}}><div className="login-mobile-brand"><Brand/></div><div className="login-lock"><ShieldCheck size={25}/></div><div className="eyebrow"><span/> PRIVATE WORKSPACE</div><h2>Добро пожаловать.</h2><p>Войдите, чтобы управлять магазином.</p><form onSubmit={submit} className="login-form"><label>Email<div className="input-with-icon"><Mail size={18}/><input required type="email" value={email} onChange={e=>setEmail(e.target.value)}/></div></label><label>Пароль<div className="input-with-icon"><LockKeyhole size={18}/><input required type={show?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" aria-label={show?'Скрыть пароль':'Показать пароль'} onClick={()=>setShow(!show)}>{show?<EyeOff size={18}/>:<Eye size={18}/>}</button></div></label>{error&&<ErrorNote text={error}/>}<button className="primary-btn login-submit" disabled={busy}>{busy?'Вход...':'Войти в панель'}<ArrowRight size={18}/></button></form><div className="demo-note">Демонстрационный вход заполнен по умолчанию. Для реального использования задайте свои данные в backend/.env.</div></motion.div></section></div>;
+}

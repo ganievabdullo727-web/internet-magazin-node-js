@@ -1,0 +1,12 @@
+export type CatalogItem = { id: string; name: string; hex?: string };
+export type CatalogType = 'categories' | 'sizes' | 'colors' | 'styles';
+export type Catalog = Record<CatalogType, CatalogItem[]>;
+export type Variant = { id: string; sizeId: string; colorId: string; stock: number };
+export type Product = { id: string; name: string; sku: string; categoryId: string; styleId: string; price: number; description: string; image: string; variants: Variant[]; createdAt: string; updatedAt: string };
+export type ProductInput = Omit<Product, 'id' | 'createdAt' | 'updatedAt'>;
+export type Activity = { id: string; text: string; date: string; type: string };
+export type Dashboard = { products: number; stock: number; value: number; low: number; categories: { name: string; count: number; stock: number }[]; recent: Product[]; activity: Activity[] };
+export type User = { name: string; email: string };
+export const stockOf = (p: Product) => p.variants.reduce((n, v) => n + v.stock, 0);
+export const money = (n: number) => `${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(n)} сом.`;
+export const emptyCatalog: Catalog = { categories: [], sizes: [], colors: [], styles: [] };
